@@ -2,7 +2,7 @@ version: 0.2
 
 env:
   variables:
-    REPOSITORY_URI: 545750752197.dkr.ecr.us-east-1.amazonaws.com/meu-site
+    REPOSITORY_URI: 545750752197.dkr.ecr.us-east-1.amazonaws.com/namespace/ecr-ecommerce
 
 phases:
   pre_build:
@@ -24,8 +24,12 @@ phases:
       - docker push $REPOSITORY_URI:$IMAGE_TAG
 
       - echo "Gerando imagedefinitions.json..."
-      - printf '[{"name":"html","imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > imagedefinitions.json
+      - printf '[{"name":"html-ecommerce","imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > imagedefinitions.json
 
 artifacts:
   files:
     - imagedefinitions.json
+
+
+
+
